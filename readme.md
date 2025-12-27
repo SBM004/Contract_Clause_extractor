@@ -1,91 +1,134 @@
-# ClauseExtractor
+# Contract Clause Extractor
 
-A Python application that extracts and indexes legal clauses from PDF contracts using Google's Gemini AI, OpenSearch, and MySQL.
+[![CI](https://github.com/yourusername/contract-clause-extractor/workflows/CI/badge.svg)](https://github.com/yourusername/contract-clause-extractor/actions)
+[![Coverage](https://codecov.io/gh/yourusername/contract-clause-extractor/branch/main/graph/badge.svg)](https://codecov.io/gh/yourusername/contract-clause-extractor)
 
-## Features
+A professional, enterprise-grade Python application for extracting and indexing legal clauses from PDF contracts using Large Language Models (LLMs), vector search, and relational databases. Built with security, modularity, and scalability in mind.
 
-- Extract clauses from PDF contracts automatically using Gemini AI
-- Store extracted clauses in MySQL database 
-- Index clauses using OpenSearch for semantic search
-- REST API endpoints for uploading PDFs and searching clauses
-- Supports filtering by contract type and contract ID
+## 🎯 Problem Statement
 
-## Prerequisites
+Legal professionals and organizations need efficient ways to:
+- Extract structured clauses from unstructured PDF contracts
+- Search through contract clauses using natural language queries
+- Maintain secure, versioned contract databases
+- Scale clause extraction and search operations
 
-- Python 3.13+
-- MySQL Server
-- OpenSearch Server
-- Google Cloud API key for Gemini AI
+## 🏗️ Architecture Overview
 
-## Installation
+This application follows a modular, service-oriented architecture with clear separation of concerns:
 
+### Core Components
+- **PDF Processing**: Extract text from PDF documents using PyMuPDF
+- **LLM Integration**: Use Google Gemini and OpenAI for intelligent clause extraction
+- **Vector Search**: Index clauses using OpenSearch with sentence transformers
+- **Data Persistence**: Store contracts and clauses in MySQL with proper relationships
+- **REST API**: Flask-based API for document upload and semantic search
+
+### Technology Stack
+- **Backend**: Python 3.8+, Flask
+- **AI/ML**: Google Gemini, OpenAI GPT, Sentence Transformers
+- **Search**: OpenSearch with KNN vectors
+- **Database**: MySQL
+- **Processing**: PyTorch, LangChain, TikToken
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8+
+- MySQL database
+- OpenSearch instance
+- API keys for Google Gemini and OpenAI
+
+### Setup
 1. Clone the repository
-2. Create a virtual environment:
-```bash
-python -m venv .Clause
-source .Clause/bin/activate  # Linux/Mac
-.Clause\Scripts\activate     # Windows
-```
-```bash
-3.Install dependencies:
+2. Create a virtual environment and activate it
+3. Install dependencies: `pip install -r requirements.txt`
+4. Copy `.env.example` to `.env` and fill in your secrets
+5. Set up MySQL and OpenSearch (see docs/ARCHITECTURE.md)
+6. Run the app: `python run.py`
 
-pip install -r requirements.txt
+## 📡 API Usage
 
-```
-4.Configure environment variables in .env:
+### Upload Contract
 ```bash
-GOOGLE_API_KEY="your-google-api-key"
-```
+POST /upload
+Content-Type: multipart/form-data
 
-5.Set up MySQL database:
-```bash
-# Update connection settings in connection.py
-database="mydb"
-user="myuser" 
-password="pass"
-host="localhost"
-```
-6.Set up OpenSearch:
-```bash
-# Update OpenSearch settings in opensearch.py
-hosts=[{"host": "localhost", "port": 9200}]
-http_auth=("admin", "<your strong password>")
+file: <PDF file>
 ```
 
-7.Search for clauses:
+### Search Clauses
 ```bash
 POST /search
 Content-Type: application/json
-{
-    "prompt": "Find confidentiality clauses in contract 123456"
-}
-
-or
 
 {
-
-    "prompt": "clauses “Confidential Information” shall mean and include all non-public information, written or oral, disclosed, directly or indirectly, through any means of communication or observation (including oral, graphic, written or electronic form) by the Disclosing Party or any of its affiliates or representatives  in contract_id 397755d5-f6c7-4769-bc91-8afbe061b454""
+  "clause": "confidentiality agreement terms"
 }
-
-this will search the closest clauses based on embedding and vectorization
 ```
 
-Project Structure
-app.py - Flask application entry point
-embedder.py - Text embedding using MiniLM model
-extractor.py - PDF text extraction and clause parsing
-database.py - MySQL database operations
-opensearch.py - OpenSearch indexing and search
-gemini.py - Google Gemini AI integration
-router - API route handlers
-PDFS - PDF storage directory
-clause - Temporary JSON storage
-API Endpoints
-GET / - Health check
-POST /upload - Upload PDF contract
-POST /search - Search clauses semantically
+## 🧪 Testing
 
+Run the test suite:
+```bash
+pytest tests/ --cov=src --cov-report=html
+```
 
-Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Run specific tests:
+```bash
+pytest tests/test_tiktoken.py
+```
 
+## 🛠️ Development
+
+### Code Quality
+- **Linting**: `flake8 src tests`
+- **Formatting**: `black src tests`
+- **Type checking**: `mypy src`
+
+### Project Structure
+```
+contract-clause-extractor/
+├── src/                    # Core application code
+│   ├── __init__.py
+│   ├── app.py             # Flask application
+│   ├── database.py        # Database operations
+│   ├── init_db.py         # Database initialization
+│   ├── router/            # API routes
+│   ├── services/          # Business logic services
+│   └── utils/             # Utility functions
+├── tests/                 # Unit and integration tests
+├── docs/                  # Documentation
+├── config/                # Configuration files
+├── scripts/               # Automation scripts
+├── .env.example           # Environment template
+├── pyproject.toml         # Project configuration
+├── requirements.txt       # Dependencies
+└── run.py                 # Application entry point
+```
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](docs/CONTRIBUTING.md) for details.
+
+### Development Workflow
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## ⚠️ Security
+
+This application handles sensitive legal documents. Please review our [Security Policy](SECURITY.md) for responsible disclosure and secure development practices.
+
+## 📚 Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [API Documentation](docs/API.md)
+- [Contributing Guide](docs/CONTRIBUTING.md)
+- [Changelog](docs/CHANGELOG.md)

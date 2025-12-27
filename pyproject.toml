@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contract-clause-extractor"
+version = "0.1.0"
+description = "Extract and search contract clauses using LLMs and vector search"
+authors = [{name = "Your Name", email = "your.email@example.com"}]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "flask>=3.0.0",
+    "mysql-connector-python>=9.0.0",
+    "opensearch-py>=2.0.0",
+    "google-genai>=0.8.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "transformers>=4.30.0",
+    "torch>=2.0.0",
+    "langchain>=0.1.0",
+    "tiktoken>=0.5.0",
+    "PyMuPDF>=1.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=7.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
